@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Florida Man Haiku</title>
+  <meta name="description" content="A haiku for every day of the year, each one retelling a real Florida Man news story with a link to the article.">
+  <meta name="theme-color" content="#12100d">
+  <link rel="canonical" href="https://chris407x.github.io/Florida-man-haiku/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("fmh-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (error) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#results">Skip to the haiku</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <div>
+        <p class="eyebrow">A story for every date</p>
+        <h1>Florida Man Haiku</h1>
+        <p class="lede" id="summary">One real headline, rewritten as a haiku, for all 366 days.</p>
+        <dl class="stats" id="stats"></dl>
+      </div>
+      <button type="button" class="btn" id="theme">Light theme</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="panel" aria-labelledby="find-heading">
+      <div class="panel-head">
+        <h2 id="find-heading">Find a day</h2>
+        <div class="modes" role="group" aria-label="Jump">
+          <button type="button" class="btn btn-primary" id="today">Today</button>
+        </div>
+      </div>
+      <div class="filters">
+        <label class="field">Find your birthday
+          <input id="birthday" type="date" aria-describedby="birthday-help">
+        </label>
+        <label class="field field-search">Search <kbd>/</kbd>
+          <input id="q" type="search" placeholder="gator, meth, Walmart, a headline" autocomplete="off">
+        </label>
+        <div class="share-row">
+          <button type="button" class="btn" id="copy">Copy share link</button>
+          <p class="share-url" id="share-url"></p>
+        </div>
+      </div>
+      <p class="section-note" id="birthday-help">The year on the picker is ignored. February 29 is there in a leap year. A shared link looks like <span class="example">?date=03-14</span> or <span class="example">#03-14</span>.</p>
+    </section>
+
+    <div class="toolbar">
+      <p class="status" id="status" aria-live="polite">Loading the haiku…</p>
+    </div>
+    <div id="results" tabindex="-1"></div>
+
+    <section aria-labelledby="calendar-heading">
+      <h2 id="calendar-heading" class="subhead">Every day</h2>
+      <p class="section-note">Pick a date. Days with more than one story show a small mark.</p>
+      <div id="calendar" class="calendar"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Each haiku retells a published news story. The headline, outlet, date, and link are the source. The verse is not the article.</p>
+      <p><a href="https://github.com/chris407x/Florida-man-haiku">Source and story data</a></p>
+    </div>
+  </footer>
+  <noscript>
+    <p class="wrap noscript">This page needs JavaScript to load the haiku for your date.</p>
+  </noscript>
+  <script src="js/catalog.js"></script>
+  <script src="js/view.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
