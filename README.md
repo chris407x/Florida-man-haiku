@@ -45,7 +45,7 @@ node scripts/validate-data.js
 node scripts/check-catalog.js
 ```
 
-Validation requires all 366 dates, a source URL on every entry, a publication date whose month and day match that date, and a 5-7-5 verse. The Pages workflow runs the same checks before it deploys.
+Validation requires all 366 dates, a source URL on every entry, a publication date whose month and day match that date, and a 5-7-5 verse. It also rejects filler used to pad a line: a standalone `too`, `so`, `just`, `then`, or `very`, and the phrase `and yes`. The Pages workflow runs the same checks before it deploys.
 
 ## Deploy
 

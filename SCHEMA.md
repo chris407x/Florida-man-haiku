@@ -34,7 +34,7 @@
 | `id` | yes | Unique string. |
 | `monthDay` | yes | `MM-DD`. February 29 is allowed. April 31 is not. |
 | `title` | yes | Short haiku-style title, a compression of the headline. |
-| `lines` | yes | Three strings. Syllable counts 5, 7, and 5. |
+| `lines` | yes | Three strings. Syllable counts 5, 7, and 5. A standalone `too`, `so`, `just`, `then`, or `very`, and the phrase `and yes`, are rejected. A content word of four letters or more may not be repeated in the verse. |
 | `headline` | yes | The article's headline, not a made-up one. |
 | `outlet` | yes | Publication name. |
 | `published` | yes | `YYYY-MM-DD`. The month and day must equal `monthDay`. |
