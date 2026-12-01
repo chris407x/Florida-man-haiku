@@ -30,28 +30,40 @@
     return "";
   }
 
+  function storyDate(story) {
+    var label = Catalog.formatMonthDay(story.monthDay);
+    var year = /^(\d{4})-/.exec(story.published || "");
+    return year ? label + ", " + year[1] : label;
+  }
+
   function renderStory(story, options) {
     var featured = options && options.featured;
     var poemLines = el("ol", { class: "poem-lines" }, (story.lines || []).map(function (line) {
       return el("li", { text: line });
     }));
-    var lines = el("div", { class: "poem" + (featured ? " is-feature" : "") }, [
+    var poem = el("div", { class: "poem" + (featured ? " is-feature" : "") }, [
+      el("p", { class: "poem-label", text: "Haiku" }),
       el("p", { class: "poem-kicker", text: story.title }),
       poemLines
     ]);
-    var meta = el("p", { class: "meta" }, [
-      el("span", { text: Catalog.formatMonthDay(story.monthDay) }),
-      el("span", { text: story.published || "" }),
-      el("span", { text: story.outlet || "" })
-    ]);
-    var source = el("p", { class: "source-line" }, [
-      el("a", { href: story.url, target: "_blank", rel: "noopener noreferrer", text: story.headline })
+    var lead = el("header", { class: "story-lead" }, [
+      el("p", { class: "story-date", text: storyDate(story) }),
+      story.outlet ? el("p", { class: "story-byline", text: story.outlet }) : null,
+      el("h3", { class: "story-title" }, [
+        el("a", {
+          href: story.url,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          text: story.headline
+        })
+      ])
     ]);
     var noteText = (story.notes && story.notes[0]) || "";
     var badge = qualityLabel(story);
-    var bits = [lines, meta, source];
+    var bits = [lead];
     if (badge) bits.push(el("p", { class: "source-note", text: badge + (noteText ? ". " + noteText : "") }));
     else if (noteText) bits.push(el("p", { class: "source-note", text: noteText }));
+    bits.push(poem);
     return el("article", { class: "story" + (featured ? " is-feature" : "") }, bits);
   }
 
@@ -127,7 +139,6 @@
       var list = byDay[state.monthDay] || [];
       var wrap = el("div", {});
       wrap.appendChild(el("p", { class: "kicker", text: state.mode === "today" ? "Today" : "This date" }));
-      wrap.appendChild(el("h2", { id: "day-heading", text: Catalog.formatMonthDay(state.monthDay) }));
       list.forEach(function (story, index) {
         wrap.appendChild(renderStory(story, { featured: index === 0 }));
       });
