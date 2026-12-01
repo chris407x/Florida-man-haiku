@@ -112,7 +112,42 @@
     careful: 2, useful: 2, hopeful: 2, harmful: 2, grateful: 2,
     probably: 3, possibly: 3, certainly: 3, suddenly: 3, finally: 3, actually: 4,
     usually: 4, especially: 4, eventually: 5, immediately: 5, unfortunately: 5,
-    approximately: 5
+    approximately: 5,
+    hundred: 2, ninety: 2, eighty: 2, seventy: 2, sixty: 2, fifty: 2, forty: 2, thirty: 2, twenty: 2,
+    times: 1, whole: 1, naked: 2, wicked: 2, sacred: 2, crooked: 2, rugged: 2, ragged: 2,
+    dui: 3, atm: 3, kfc: 3, irs: 3, ucf: 3, tsa: 3, suv: 3, bmw: 3, fbi: 3, nyc: 3,
+    tiktok: 2, pokemon: 3, pikachu: 3, juggalo: 3, faygo: 2, maduro: 3, ocala: 3,
+    alabama: 4, jacksonville: 4, sarasota: 4, everglades: 3, bahamas: 3, disney: 2,
+    skyliner: 3, publix: 2, walmart: 2, dunkin: 2, wendys: 2, wendy: 2, outback: 2,
+    iguana: 3, iguanas: 3, alligator: 4, gator: 2, gators: 2, python: 2, pythons: 2,
+    kangaroo: 3, alpaca: 3, alpacas: 3, manatee: 3, manatees: 3, hamster: 2,
+    syringes: 3, syringe: 2, deodorant: 4, colonoscopy: 5, novocaine: 3,
+    penitentiary: 5, sally: 2, visitor: 3, glitter: 2, sparkles: 2, sequins: 2,
+    recipe: 3, original: 4, crunchwrap: 2, deposit: 3, paperwork: 3, certificate: 4,
+    delivered: 3, ambulance: 3, authenticity: 5, algorithm: 4, subscribe: 3,
+    sidewalk: 2, bonfire: 2, electric: 3, citation: 3, sewage: 2, sewer: 2,
+    complex: 2, spider: 2, mac: 1, cheese: 1, wedges: 2, potato: 3, station: 2,
+    moonlight: 2, moonshine: 2, gallons: 2, sloshing: 2, bacon: 2, ramen: 2,
+    dalmatian: 3, onesie: 3, lawnmower: 3, mailboxes: 3, crossbow: 2, turtles: 2,
+    turtle: 2, snakes: 1, mullet: 2, lamborghini: 4, porsche: 1, scratch: 1,
+    million: 2, thousand: 2, dollars: 2, fines: 1, address: 2, mailbox: 2,
+    freezing: 2, sidewalk: 2, bruised: 1, bleeding: 2, jaws: 1, walker: 2,
+    footlong: 2, smuggled: 2, anguish: 2, marine: 2, locked: 1, flinched: 1,
+    hammer: 2, machine: 2, argued: 2, searchlights: 2, locate: 2, switched: 1,
+    ordered: 2, wanted: 2, unsigned: 2, bumper: 2, molar: 2, donated: 3,
+    appointment: 3, numbing: 2, impact: 2, lecture: 2, stupid: 2, sloshed: 1,
+    special: 2, napkin: 2, menu: 2, tile: 1, review: 2, bakery: 3, warden: 2,
+    cuffs: 1, spraying: 2, slipped: 1, clowns: 1, stranger: 2, sparkle: 2,
+    timeline: 2, badge: 1, carton: 2, crispy: 2, bruise: 1, algorithm: 4,
+    demanded: 3, pause: 1, challenge: 2, filmed: 1, aisle: 1, likes: 1, views: 1,
+    camera: 3, deputies: 3, subscribed: 2
+  };
+
+  var FILLER_WORDS = { too: 1, so: 1, just: 1, then: 1, very: 1 };
+  var REPEAT_OK = {
+    a: 1, an: 1, the: 1, of: 1, to: 1, in: 1, on: 1, for: 1, with: 1,
+    his: 1, her: 1, and: 1, or: 1, at: 1, by: 1, from: 1, it: 1, its: 1,
+    he: 1, she: 1, was: 1, is: 1, not: 1, as: 1, be: 1, no: 1
   };
 
   function isPlainObject(value) {
@@ -133,11 +168,37 @@
     return count;
   }
 
+  function lineWords(line) {
+    return String(line || "").toLowerCase().match(/[a-z0-9']+/g) || [];
+  }
+
   function lineSyllables(line) {
-    var words = String(line || "").match(/[A-Za-z0-9']+/g) || [];
+    var words = lineWords(line);
     var total = 0;
     for (var i = 0; i < words.length; i++) total += wordSyllables(words[i]);
     return total;
+  }
+
+  function fillerHits(text) {
+    var hits = [];
+    var raw = String(text || "");
+    if (/\band yes\b/i.test(raw)) hits.push("and yes");
+    lineWords(raw).forEach(function (word) {
+      if (FILLER_WORDS[word]) hits.push(word);
+    });
+    return hits;
+  }
+
+  function repeatedContentWord(lines) {
+    var seen = {};
+    var words = lineWords((lines || []).join(" "));
+    for (var i = 0; i < words.length; i++) {
+      var word = words[i];
+      if (REPEAT_OK[word] || word.length < 4) continue;
+      seen[word] = (seen[word] || 0) + 1;
+      if (seen[word] > 1) return word;
+    }
+    return "";
   }
 
   function monthDayKey(month, day) {
@@ -263,6 +324,8 @@
     isPlainObject: isPlainObject,
     wordSyllables: wordSyllables,
     lineSyllables: lineSyllables,
+    fillerHits: fillerHits,
+    repeatedContentWord: repeatedContentWord,
     monthDayKey: monthDayKey,
     isValidMonthDay: isValidMonthDay,
     allMonthDays: allMonthDays,

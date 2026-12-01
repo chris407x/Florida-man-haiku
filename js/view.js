@@ -32,9 +32,12 @@
 
   function renderStory(story, options) {
     var featured = options && options.featured;
-    var lines = el("div", { class: "haiku" + (featured ? " is-feature" : "") }, [
-      el("p", { class: "haiku-title", text: story.title }),
-      el("p", { class: "haiku-lines", text: (story.lines || []).join("\n") })
+    var poemLines = el("ol", { class: "poem-lines" }, (story.lines || []).map(function (line) {
+      return el("li", { text: line });
+    }));
+    var lines = el("div", { class: "poem" + (featured ? " is-feature" : "") }, [
+      el("p", { class: "poem-kicker", text: story.title }),
+      poemLines
     ]);
     var meta = el("p", { class: "meta" }, [
       el("span", { text: Catalog.formatMonthDay(story.monthDay) }),

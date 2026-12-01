@@ -11,9 +11,12 @@
   <link rel="stylesheet" href="css/styles.css">
   <script>
     try {
+      var params = new URLSearchParams(location.search);
+      var queryTheme = params.get("theme");
       var savedTheme = localStorage.getItem("fmh-theme");
-      if (savedTheme === "light" || savedTheme === "dark") {
-        document.documentElement.setAttribute("data-theme", savedTheme);
+      var theme = queryTheme === "light" || queryTheme === "dark" ? queryTheme : savedTheme;
+      if (theme === "light" || theme === "dark") {
+        document.documentElement.setAttribute("data-theme", theme);
       }
     } catch (error) {}
   </script>

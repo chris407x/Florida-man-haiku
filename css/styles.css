@@ -32,37 +32,43 @@
 }
 
 :root {
-  --bg: #12100d;
-  --bg-raised: #1c1914;
-  --ink: #f4efe6;
-  --muted: #b7ae9f;
-  --faint: #8f867a;
-  --line: rgba(244, 239, 230, 0.14);
-  --line-strong: rgba(244, 239, 230, 0.34);
-  --accent: #f0b429;
-  --accent-ink: #1c1406;
-  --teal: #9ad7cd;
-  --coral: #f0a090;
-  --glow: rgba(240, 180, 41, 0.18);
-  --glow-2: rgba(154, 215, 205, 0.08);
+  --bg: #2c2824;
+  --bg-raised: #38322c;
+  --ink: #f3eadf;
+  --muted: #d4c6b6;
+  --faint: #c4b5a4;
+  --line: rgba(243, 234, 223, 0.16);
+  --line-strong: rgba(243, 234, 223, 0.32);
+  --accent: #e0a07a;
+  --accent-ink: #2c2118;
+  --teal: #c5d0b4;
+  --coral: #e0a07a;
+  --clay: #e0a07a;
+  --poem-bg: rgba(197, 208, 180, 0.1);
+  --poem-ink: #f7f1e8;
+  --glow: rgba(224, 160, 122, 0.16);
+  --glow-2: rgba(197, 208, 180, 0.08);
   --serif: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
   --sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
   color-scheme: dark;
 }
 :root[data-theme="light"] {
-  --bg: #f4f0e7;
-  --bg-raised: #fffdf8;
-  --ink: #1d1a16;
-  --muted: #5c554c;
-  --faint: #746c62;
-  --line: rgba(29, 26, 22, 0.12);
-  --line-strong: rgba(29, 26, 22, 0.28);
-  --accent: #8a5a00;
-  --accent-ink: #fff8ea;
-  --teal: #0c6b62;
-  --coral: #9d3f2c;
-  --glow: rgba(180, 110, 20, 0.14);
-  --glow-2: rgba(12, 107, 98, 0.07);
+  --bg: #f4efe4;
+  --bg-raised: #faf6ee;
+  --ink: #3a322b;
+  --muted: #5c5148;
+  --faint: #6b5e52;
+  --line: rgba(58, 50, 43, 0.12);
+  --line-strong: rgba(58, 50, 43, 0.28);
+  --accent: #8d4b32;
+  --accent-ink: #fff8f2;
+  --teal: #3f5344;
+  --coral: #8d4b32;
+  --clay: #8d4b32;
+  --poem-bg: rgba(93, 107, 82, 0.1);
+  --poem-ink: #2f2924;
+  --glow: rgba(141, 75, 50, 0.1);
+  --glow-2: rgba(63, 83, 68, 0.08);
   color-scheme: light;
 }
 
@@ -73,7 +79,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  border-top: 4px solid var(--accent);
+  border-top: 4px solid var(--clay);
   background:
     radial-gradient(920px 380px at 8% -12%, var(--glow), transparent 60%),
     radial-gradient(680px 300px at 100% 0%, var(--glow-2), transparent 55%),
@@ -258,25 +264,52 @@ kbd {
   text-transform: uppercase;
 }
 .story {
-  padding: 18px 0;
+  padding: 18px 0 8px;
   border-top: 1px solid var(--line);
 }
-.story.is-feature { border-top: 0; padding-top: 8px; }
-.haiku-title {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(1.6rem, 3vw, 2.3rem);
-  font-weight: 560;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+.story.is-feature { border-top: 0; padding-top: 4px; }
+.poem {
+  margin: 4px 0 16px;
+  padding: 22px 28px 18px 24px;
+  max-width: 40rem;
+  border-left: 3px solid var(--clay);
+  border-radius: 0 18px 18px 0;
+  background:
+    linear-gradient(180deg, var(--poem-bg), transparent 140%),
+    var(--bg-raised);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
-.haiku-lines {
-  margin: 12px 0 0;
-  max-width: 28ch;
+.poem.is-feature {
+  padding: 28px 32px 24px 28px;
+}
+.poem-kicker {
+  margin: 0 0 16px;
   font-family: var(--serif);
-  font-size: clamp(1.2rem, 2vw, 1.45rem);
-  line-height: 1.45;
-  white-space: pre-line;
+  font-weight: 560;
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--clay);
+}
+.poem-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.poem-lines li {
+  margin: 0;
+  padding: 0.12em 0;
+  font-family: var(--serif);
+  font-weight: 560;
+  font-size: clamp(1.28rem, 2.2vw, 1.62rem);
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+  color: var(--poem-ink);
+}
+.poem.is-feature .poem-lines li {
+  font-size: clamp(1.45rem, 2.8vw, 1.9rem);
+  line-height: 1.62;
+  padding: 0.16em 0;
 }
 .meta {
   display: flex;

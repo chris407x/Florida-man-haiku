@@ -68,7 +68,21 @@ function validate(data) {
         if (count !== HAIKU[lineIndex]) {
           errors.push(where + " lines[" + lineIndex + "] has " + count + " syllables, expected " + HAIKU[lineIndex] + ": " + JSON.stringify(line));
         }
+        const fillers = Catalog.fillerHits(line);
+        if (fillers.length) {
+          errors.push(where + " lines[" + lineIndex + "] uses filler " + fillers.join(", ") + ": " + JSON.stringify(line));
+        }
       });
+      const repeated = Catalog.repeatedContentWord(story.lines);
+      if (repeated) {
+        errors.push(where + " repeats " + JSON.stringify(repeated) + " in the verse");
+      }
+    }
+    if (typeof story.title === "string") {
+      const titleFillers = Catalog.fillerHits(story.title);
+      if (titleFillers.length) {
+        errors.push(where + " title uses filler " + titleFillers.join(", "));
+      }
     }
     if (typeof story.published !== "string" || !DATE_RE.test(story.published)) {
       errors.push(where + " published must be YYYY-MM-DD");
