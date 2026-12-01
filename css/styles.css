@@ -45,7 +45,7 @@
   --coral: #e0a07a;
   --clay: #e0a07a;
   --poem-bg: rgba(197, 208, 180, 0.1);
-  --poem-ink: #f7f1e8;
+  --poem-ink: #e4d5c4;
   --glow: rgba(224, 160, 122, 0.16);
   --glow-2: rgba(197, 208, 180, 0.08);
   --serif: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
@@ -66,7 +66,7 @@
   --coral: #8d4b32;
   --clay: #8d4b32;
   --poem-bg: rgba(93, 107, 82, 0.1);
-  --poem-ink: #2f2924;
+  --poem-ink: #5c5148;
   --glow: rgba(141, 75, 50, 0.1);
   --glow-2: rgba(63, 83, 68, 0.08);
   color-scheme: light;
@@ -268,9 +268,41 @@ kbd {
   border-top: 1px solid var(--line);
 }
 .story.is-feature { border-top: 0; padding-top: 4px; }
+.story-lead { margin: 0 0 18px; max-width: 40rem; }
+.story-date {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 560;
+  font-size: clamp(1.55rem, 2.8vw, 2rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.story-byline {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 1.02rem;
+  font-weight: 560;
+}
+.story-title {
+  margin: 12px 0 0;
+  font-family: var(--serif);
+  font-weight: 560;
+  font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+  letter-spacing: -0.03em;
+  line-height: 1.28;
+}
+.story-title a {
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--clay);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+}
+.story-title a:hover { color: var(--clay); }
 .poem {
-  margin: 4px 0 16px;
-  padding: 22px 28px 18px 24px;
+  margin: 8px 0 16px;
+  padding: 18px 24px 16px 22px;
   max-width: 40rem;
   border-left: 3px solid var(--clay);
   border-radius: 0 18px 18px 0;
@@ -279,17 +311,23 @@ kbd {
     var(--bg-raised);
   box-shadow: inset 0 0 0 1px var(--line);
 }
-.poem.is-feature {
-  padding: 28px 32px 24px 28px;
+.poem-label {
+  margin: 0 0 12px;
+  color: var(--clay);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 .poem-kicker {
-  margin: 0 0 16px;
+  margin: 0 0 10px;
   font-family: var(--serif);
-  font-weight: 560;
-  font-size: clamp(1.45rem, 2.6vw, 2rem);
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-  color: var(--clay);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.2rem, 2.1vw, 1.45rem);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--poem-ink);
 }
 .poem-lines {
   list-style: none;
@@ -298,30 +336,16 @@ kbd {
 }
 .poem-lines li {
   margin: 0;
-  padding: 0.12em 0;
+  padding: 0.08em 0;
   font-family: var(--serif);
-  font-weight: 560;
-  font-size: clamp(1.28rem, 2.2vw, 1.62rem);
-  line-height: 1.55;
-  letter-spacing: -0.02em;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 1.6;
+  letter-spacing: -0.01em;
   color: var(--poem-ink);
 }
-.poem.is-feature .poem-lines li {
-  font-size: clamp(1.45rem, 2.8vw, 1.9rem);
-  line-height: 1.62;
-  padding: 0.16em 0;
-}
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-  margin: 14px 0 0;
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-.source-line { margin: 8px 0 0; }
-.source-line a { color: var(--accent); }
-.source-note { margin: 8px 0 0; max-width: 68ch; color: var(--faint); font-size: 0.88rem; }
+.source-note { margin: 0 0 14px; max-width: 68ch; color: var(--faint); font-size: 0.88rem; }
 .empty { margin: 0; color: var(--muted); }
 
 .calendar {
