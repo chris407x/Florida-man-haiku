@@ -1553,7 +1553,12 @@ Object.keys(WORD_FAMILY).forEach(function (word) {
   ["IDE", ["ride", "side", "hide", "wide", "slide", "tide", "pride", "tried", "cried", "fried", "lied", "spied", "dried", "applied"]],
   ["EST", ["test", "best", "rest", "nest", "guest", "arrest", "confessed", "west", "chest"]],
   ["ACK", ["back", "pack", "track", "sack", "crack", "snack"]],
-  ["EETS", ["streets", "meets", "beats", "seats", "treats", "cheats", "sweets"]]
+  ["EETS", ["streets", "meets", "beats", "seats", "treats", "cheats", "sweets"]],
+  ["OX", ["docks", "shocks"]],
+  ["OKED", ["soaked", "choked", "joked", "poked", "smoked", "croaked", "stoked", "yoked"]],
+  ["AIT", ["fright"]],
+  ["IN", ["spin"]],
+  ["EET", ["pete"]]
 ].forEach(function (pair) {
   pair[1].forEach(function (word) { CANON[word] = pair[0]; });
 });
