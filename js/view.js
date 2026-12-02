@@ -42,8 +42,8 @@
       return el("li", { text: line });
     }));
     var poem = el("div", { class: "poem" + (featured ? " is-feature" : "") }, [
-      el("p", { class: "poem-label", text: "Haiku" }),
-      el("p", { class: "poem-kicker", text: story.title }),
+      el("p", { class: "poem-label", text: "Limerick" }),
+      el("p", { class: "poem-title", text: story.title }),
       poemLines
     ]);
     var lead = el("header", { class: "story-lead" }, [
@@ -87,6 +87,11 @@
     var copyBtn = doc.getElementById("copy");
     var themeBtn = doc.getElementById("theme");
     var todayBtn = doc.getElementById("today");
+    var prevBtn = doc.getElementById("prev-day");
+    var nextBtn = doc.getElementById("next-day");
+    var randomBtn = doc.getElementById("random-day");
+    var monthPick = doc.getElementById("pick-month");
+    var dayPick = doc.getElementById("pick-day");
     var shareOut = doc.getElementById("share-url");
 
     function themeName() {
@@ -124,6 +129,41 @@
       render();
     }
 
+    function stepDay(delta) {
+      var next = Catalog.shiftMonthDay(state.monthDay, delta);
+      if (next) setDay(next, "day");
+    }
+
+    function randomDay() {
+      var days = Catalog.allMonthDays().filter(function (day) { return byDay[day]; });
+      if (!days.length) return;
+      var pick = days[Math.floor(Math.random() * days.length)];
+      if (pick === state.monthDay && days.length > 1) {
+        pick = days[(days.indexOf(pick) + 1 + Math.floor(Math.random() * (days.length - 1))) % days.length];
+      }
+      setDay(pick, "day");
+    }
+
+    function fillDayOptions(month) {
+      if (!dayPick) return;
+      var max = Catalog.MONTHS[month];
+      var current = dayPick.value;
+      clear(dayPick);
+      for (var day = 1; day <= max; day++) {
+        dayPick.appendChild(el("option", { value: String(day), text: String(day) }));
+      }
+      if (current && Number(current) <= max) dayPick.value = String(Number(current));
+    }
+
+    function syncPickers() {
+      if (!monthPick || !dayPick) return;
+      var month = Number(state.monthDay.slice(0, 2));
+      var day = Number(state.monthDay.slice(3));
+      if (doc.activeElement !== monthPick) monthPick.value = String(month);
+      fillDayOptions(month);
+      if (doc.activeElement !== dayPick) dayPick.value = String(day);
+    }
+
     function renderStats() {
       clear(stats);
       var days = Object.keys(byDay).length;
@@ -143,7 +183,7 @@
         wrap.appendChild(renderStory(story, { featured: index === 0 }));
       });
       if (list.length > 1) {
-        wrap.appendChild(el("p", { class: "section-note", text: list.length + " sourced haiku for this date." }));
+        wrap.appendChild(el("p", { class: "section-note", text: list.length + " sourced limericks for this date." }));
       }
       return wrap;
     }
@@ -153,7 +193,7 @@
       var wrap = el("div", {});
       wrap.appendChild(el("h2", { text: "Search" }));
       if (!found.length) {
-        wrap.appendChild(el("p", { class: "empty", text: "No haiku matched that search." }));
+        wrap.appendChild(el("p", { class: "empty", text: "No limerick matched that search." }));
         return wrap;
       }
       found.slice(0, 40).forEach(function (story) {
@@ -187,7 +227,7 @@
             text: String(day),
             title: Catalog.formatMonthDay(key) + (count > 1 ? " (" + count + ")" : ""),
             "aria-pressed": key === state.monthDay ? "true" : "false",
-            "aria-label": Catalog.formatMonthDay(key) + ", " + count + (count === 1 ? " haiku" : " haiku"),
+            "aria-label": Catalog.formatMonthDay(key) + ", " + count + (count === 1 ? " limerick" : " limericks"),
             onclick: (function (monthDay) {
               return function () { setDay(monthDay, "day"); results.focus(); };
             })(key)
@@ -205,10 +245,11 @@
       status.textContent = showingSearch
         ? "Searching “" + state.query.trim() + "”."
         : Catalog.formatMonthDay(state.monthDay) + ".";
-      summary.textContent = stories.length + " sourced haiku across " + Object.keys(byDay).length + " days, including February 29.";
+      summary.textContent = stories.length + " sourced limericks across " + Object.keys(byDay).length + " days, including February 29.";
       clear(results);
       results.appendChild(showingSearch ? renderSearch() : renderToday());
       if (shareOut) shareOut.textContent = shareUrl();
+      syncPickers();
       if (birthday && !birthday.matches(":focus")) {
         var year = (new Date()).getFullYear();
         var probe = year + "-" + state.monthDay;
@@ -254,9 +295,42 @@
     todayBtn.addEventListener("click", function () {
       setDay(Catalog.localMonthDay(), "today");
     });
+    if (prevBtn) prevBtn.addEventListener("click", function () { stepDay(-1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { stepDay(1); });
+    if (randomBtn) randomBtn.addEventListener("click", function () { randomDay(); });
+    if (monthPick) {
+      for (var month = 1; month <= 12; month++) {
+        monthPick.appendChild(el("option", { value: String(month), text: Catalog.monthName(month) }));
+      }
+      monthPick.addEventListener("change", function () {
+        var nextMonth = Number(monthPick.value);
+        var day = Math.min(Number(dayPick.value) || 1, Catalog.MONTHS[nextMonth]);
+        setDay(Catalog.monthDayKey(nextMonth, day), "day");
+      });
+    }
+    if (dayPick) {
+      dayPick.addEventListener("change", function () {
+        var month = Number(monthPick.value);
+        setDay(Catalog.monthDayKey(month, Number(dayPick.value)), "day");
+      });
+    }
 
     doc.addEventListener("keydown", function (event) {
-      if (event.key === "/" && doc.activeElement !== q && doc.activeElement !== birthday) {
+      var tag = event.target && event.target.tagName;
+      var typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (event.target && event.target.isContentEditable);
+      if (!typing && !event.altKey && !event.metaKey && !event.ctrlKey) {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          stepDay(-1);
+          return;
+        }
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          stepDay(1);
+          return;
+        }
+      }
+      if (event.key === "/" && !typing) {
         event.preventDefault();
         q.focus();
       }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Florida Man Haiku</title>
-  <meta name="description" content="A haiku for every day of the year, each one retelling a real Florida Man news story with a link to the article.">
+  <meta name="description" content="A limerick for every day of the year, each one retelling a real Florida Man news story with a link to the article.">
   <meta name="theme-color" content="#12100d">
   <link rel="canonical" href="https://chris407x.github.io/Florida-man-haiku/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -22,13 +22,13 @@
   </script>
 </head>
 <body>
-  <a class="skip" href="#results">Skip to the haiku</a>
+  <a class="skip" href="#results">Skip to the limerick</a>
   <header class="site-header">
     <div class="wrap header-row">
       <div>
         <p class="eyebrow">A story for every date</p>
         <h1>Florida Man Haiku</h1>
-        <p class="lede" id="summary">One real headline, rewritten as a haiku, for all 366 days.</p>
+        <p class="lede" id="summary">One real headline, rewritten as a limerick, for all 366 days.</p>
         <dl class="stats" id="stats"></dl>
       </div>
       <button type="button" class="btn" id="theme">Light theme</button>
@@ -38,9 +38,18 @@
     <section class="panel" aria-labelledby="find-heading">
       <div class="panel-head">
         <h2 id="find-heading">Find a day</h2>
-        <div class="modes" role="group" aria-label="Jump">
-          <button type="button" class="btn btn-primary" id="today">Today</button>
-        </div>
+      </div>
+      <div class="day-nav" role="group" aria-label="Choose a date">
+        <button type="button" class="btn icon-btn" id="prev-day" aria-label="Previous day">‹</button>
+        <label class="field pick">Month
+          <select id="pick-month"></select>
+        </label>
+        <label class="field pick">Day
+          <select id="pick-day"></select>
+        </label>
+        <button type="button" class="btn icon-btn" id="next-day" aria-label="Next day">›</button>
+        <button type="button" class="btn" id="random-day">Random day</button>
+        <button type="button" class="btn btn-primary" id="today">Today</button>
       </div>
       <div class="filters">
         <label class="field">Find your birthday
@@ -54,11 +63,11 @@
           <p class="share-url" id="share-url"></p>
         </div>
       </div>
-      <p class="section-note" id="birthday-help">The year on the picker is ignored. February 29 is there in a leap year. A shared link looks like <span class="example">?date=03-14</span> or <span class="example">#03-14</span>.</p>
+      <p class="section-note" id="birthday-help">The year on the birthday picker is ignored. February 29 is in the sequence. Previous and next wrap from December 31 to January 1. Left and right arrow keys do the same when you are not typing. A shared link looks like <span class="example">?date=03-14</span> or <span class="example">#03-14</span>.</p>
     </section>
 
     <div class="toolbar">
-      <p class="status" id="status" aria-live="polite">Loading the haiku…</p>
+      <p class="status" id="status" aria-live="polite">Loading the limerick…</p>
     </div>
     <div id="results" tabindex="-1"></div>
 
@@ -70,12 +79,12 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <p>Each haiku retells a published news story. The headline, outlet, date, and link are the source. The verse is not the article.</p>
+      <p>Each limerick retells a published news story. The headline, outlet, date, and link are the source. The verse is not the article.</p>
       <p><a href="https://github.com/chris407x/Florida-man-haiku">Source and story data</a></p>
     </div>
   </footer>
   <noscript>
-    <p class="wrap noscript">This page needs JavaScript to load the haiku for your date.</p>
+    <p class="wrap noscript">This page needs JavaScript to load the limerick for your date.</p>
   </noscript>
   <script src="js/catalog.js"></script>
   <script src="js/view.js"></script>

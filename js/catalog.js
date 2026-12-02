@@ -5,7 +5,7 @@
   if (typeof module === "object" && module.exports) module.exports = api;
   root.Catalog = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
-  var SCHEMA_VERSION = "1";
+  var SCHEMA_VERSION = "2";
   var MONTHS = [0, 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
   var MONTH_NAMES = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var EXCEPTIONS = {
@@ -256,6 +256,16 @@
     return "?date=" + monthDay;
   }
 
+  function shiftMonthDay(monthDay, delta) {
+    var days = allMonthDays();
+    var index = days.indexOf(monthDay);
+    if (index < 0) return "";
+    var count = days.length;
+    var next = (index + Number(delta || 0)) % count;
+    if (next < 0) next += count;
+    return days[next];
+  }
+
   function localMonthDay(date) {
     var now = date || new Date();
     return monthDayKey(now.getMonth() + 1, now.getDate());
@@ -332,6 +342,7 @@
     parseMonthDay: parseMonthDay,
     readRoute: readRoute,
     shareQuery: shareQuery,
+    shiftMonthDay: shiftMonthDay,
     localMonthDay: localMonthDay,
     formatMonthDay: formatMonthDay,
     monthName: monthName,

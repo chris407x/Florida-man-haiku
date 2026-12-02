@@ -18,6 +18,6 @@
     if (!data || !Array.isArray(data.stories)) throw new Error("stories shape");
     HaikuView.mount(document, { stories: data.stories, syncUrl: true });
   }).catch(function () {
-    if (status) status.textContent = "Could not load the haiku file. Serve this folder with a local web server so the JSON can be read.";
+    if (status) status.textContent = "Could not load the story file. Serve this folder with a local web server so the JSON can be read.";
   });
 })();

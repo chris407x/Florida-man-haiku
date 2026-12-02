@@ -27,7 +27,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Validate haiku data
+      - name: Validate story data
         run: node scripts/validate-data.js
       - name: Check catalog behavior
         run: node scripts/check-catalog.js
@@ -38,7 +38,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Validate haiku data
+      - name: Validate story data
         run: node scripts/validate-data.js
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request'

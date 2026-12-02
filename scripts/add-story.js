@@ -8,7 +8,7 @@ const Catalog = require("../js/catalog.js");
 const { validate } = require("./validate-data.js");
 
 function usage() {
-  console.error("Usage: node scripts/add-story.js --month-day MM-DD --title \"...\" --lines \"five|seven|five\" --headline \"...\" --outlet \"...\" --published YYYY-MM-DD --url https://... [--quality newsroom] [--note \"...\"] [--check-url]");
+  console.error("Usage: node scripts/add-story.js --month-day MM-DD --title \"...\" --lines \"a|a|b|b|a\" --headline \"...\" --outlet \"...\" --published YYYY-MM-DD --url https://... [--quality newsroom] [--note \"...\"] [--check-url]");
   process.exit(1);
 }
 
