@@ -3,10 +3,10 @@
 const fs = require("fs");
 const path = require("path");
 const Catalog = require("../js/catalog.js");
+const Rhyme = require("./rhyme.js");
 
 const URL_RE = /^https?:\/\/[^\s]+$/i;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-const HAIKU = [5, 7, 5];
 
 function loadJson(file) {
   try {
@@ -56,27 +56,12 @@ function validate(data) {
         errors.push(where + " " + field + " is required");
       }
     });
-    if (!Array.isArray(story.lines) || story.lines.length !== 3) {
-      errors.push(where + " lines must be three strings");
+    if (!Array.isArray(story.lines) || story.lines.length !== 5) {
+      errors.push(where + " lines must be five strings");
     } else {
-      story.lines.forEach(function (line, lineIndex) {
-        if (typeof line !== "string" || !line.trim()) {
-          errors.push(where + " lines[" + lineIndex + "] is required");
-          return;
-        }
-        const count = Catalog.lineSyllables(line);
-        if (count !== HAIKU[lineIndex]) {
-          errors.push(where + " lines[" + lineIndex + "] has " + count + " syllables, expected " + HAIKU[lineIndex] + ": " + JSON.stringify(line));
-        }
-        const fillers = Catalog.fillerHits(line);
-        if (fillers.length) {
-          errors.push(where + " lines[" + lineIndex + "] uses filler " + fillers.join(", ") + ": " + JSON.stringify(line));
-        }
+      Rhyme.limerickIssues(story.lines, Catalog).forEach(function (issue) {
+        errors.push(where + " " + issue);
       });
-      const repeated = Catalog.repeatedContentWord(story.lines);
-      if (repeated) {
-        errors.push(where + " repeats " + JSON.stringify(repeated) + " in the verse");
-      }
     }
     if (typeof story.title === "string") {
       const titleFillers = Catalog.fillerHits(story.title);
@@ -124,7 +109,7 @@ function main() {
   }
   const errors = validate(data);
   if (errors.length) {
-    console.error("Invalid haiku data (" + errors.length + ")");
+    console.error("Invalid story data (" + errors.length + ")");
     errors.slice(0, 80).forEach(function (error) { console.error(" - " + error); });
     if (errors.length > 80) console.error(" - … " + (errors.length - 80) + " more");
     process.exit(1);
